@@ -228,7 +228,7 @@ export default async function CasinoDetailPage({ params }: Props) {
           <div className="flex w-full flex-wrap items-center gap-[18px]">
             <LogoTile casino={casino} className="h-[72px] w-24 rounded-xl text-sm" />
             <div className="min-w-0 flex-[1_1_280px]">
-              <h1 className="font-display font-display-wide text-[38px] leading-[0.95] text-ink sm:text-[clamp(38px,6vw,72px)]">{casino.name}</h1>
+              <h1 className="font-display font-display-wide text-[38px] leading-[0.95] text-ink [overflow-wrap:anywhere] max-[22.5rem]:text-[30px] sm:text-[clamp(38px,6vw,72px)]">{casino.name}</h1>
               <p className="mt-2 flex items-center gap-2 text-[13px] text-muted">
                 <Stars rating={casino.rating} />
                 {casino.rating.toFixed(1)}

@@ -46,7 +46,7 @@ export default function CasinoCard({ casino, rank }: { casino: CasinoWithAttachm
   return (
     <li className="card cg-casino relative flex flex-col gap-3.5 overflow-hidden p-[22px]">
       {rank === 1 && (
-        <span className="-mb-1 self-start rounded-full border border-brand/40 bg-brand/15 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-brand-soft">FASTEST TESTED</span>
+        <span className="-mb-1 self-start rounded-full border border-brand/40 bg-brand/15 px-2.5 py-1 font-mono text-[11px] tracking-[0.12em] text-brand-soft">FASTEST TESTED</span>
       )}
 
       <div className="relative flex items-center gap-4">

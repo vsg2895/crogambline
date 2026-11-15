@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { resolveImageUrl } from '@/lib/images'
 import { COPY } from '@/constants/copy'
 import type { BonusSection } from '@/lib/api'
 
@@ -41,7 +42,14 @@ export default function BonusCategoryNav({ sections }: { sections: BonusSection[
               href={`/bonuses/${section.slug}`}
               className="grid grid-cols-[minmax(0,1fr)_40px] items-center gap-x-4 gap-y-2 rounded-xl border border-transparent px-4 py-3 text-ink transition-colors hover:border-line hover:bg-ground-2 hover:text-white sm:grid-cols-[180px_minmax(0,1fr)_48px]"
             >
-              <span className="font-semibold">{section.name}</span>
+              <span className="flex min-w-0 items-center gap-2.5 font-semibold">
+                {/* The type's own icon, as in the Bonus menu. A plain <img>: next/image
+                    refuses SVG. alt="" because the label names it. */}
+                {section.icon_path && (
+                  <img src={resolveImageUrl(section.icon_path)!} alt="" width={20} height={20} className="h-5 w-5 shrink-0" />
+                )}
+                {section.name}
+              </span>
               <span aria-hidden className="col-span-2 row-start-2 h-3 overflow-hidden rounded-full bg-ground-2 sm:col-span-1 sm:row-start-auto">
                 <span
                   className="block h-full rounded-full bg-gradient-to-r from-brand to-brand-soft"
