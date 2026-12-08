@@ -147,6 +147,11 @@ export const COPY = {
     title: 'Get The Payout Alert, Not The Promo Blast',
     subtitle: 'One email when a casino\u2019s payout time moves — faster or slower. Nothing else.',
     placeholder: 'Email for payout timings',
+    // The field's ACCESSIBLE NAME, separate from the placeholder above. A
+    // placeholder is NOT a label: it disappears on the first keystroke, so
+    // this is the only name the field has once somebody starts typing — and
+    // it should name the field, not do the selling the placeholder does.
+    emailLabel: 'Email address',
     button: 'Subscribe',
     // Shown while the address is being checked. The subscribe request now
     // waits on a live address-validation call, so the button has to say so
