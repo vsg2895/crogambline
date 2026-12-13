@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { COPY } from '@/constants/copy'
 import { Stars } from '@/components/CasinoCard'
-import { CLAIMABLE_BONUS_CATEGORY } from '@/components/SpecialOfferCard'
 import type { BonusSection } from '@/lib/api'
 import type { SpecialOffer } from '@shared/types/specialOffer'
 
@@ -14,7 +13,12 @@ import type { SpecialOffer } from '@shared/types/specialOffer'
  * link-less case falls back to Details, which reaches the same offer page).
  */
 export function OfferCell({ offer }: { offer: SpecialOffer }) {
-  const claimable = offer.bonus_category_slug === CLAIMABLE_BONUS_CATEGORY && !!offer.affiliate_url
+  // EVERY bonus type carries a Claim. It used to be the Special Offers type
+  // alone, which meant a Free Spins or Cashback bonus with a perfectly good
+  // link rendered no way to take it. Where the button GOES is decided below:
+  // the offer's own link when it has one, else the offer's page, where the
+  // terms and the operator are.
+  const claimable = true
 
   return (
     <li className="flex flex-col gap-1 rounded-[14px] border border-line bg-paper p-4 transition-colors hover:border-brand">
