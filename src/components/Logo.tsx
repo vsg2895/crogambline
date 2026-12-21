@@ -31,13 +31,24 @@ export function LogoMark({ size = 40 }: { size?: number }) {
   )
 }
 
-export default function Logo({ className = '' }: { className?: string }) {
+/*
+ * The line under the wordmark, overridable from the admin.
+ *
+ * A DEFAULT rather than a required prop: Logo is rendered twice in the layout
+ * (header and footer) and the two must never drift, and a site whose admin has
+ * set nothing — or whose copy endpoint was unreachable — has to go on showing
+ * this exact string. `tagline={undefined}` therefore lands here, which is what
+ * the layout passes when the field is unset.
+ */
+const DEFAULT_TAGLINE = 'Time to cash'
+
+export default function Logo({ className = '', tagline = DEFAULT_TAGLINE }: { className?: string; tagline?: string }) {
   return (
     <Link href="/" className={`inline-flex min-h-11 shrink-0 items-center gap-3 rounded-xl ${className}`.trim()}>
       <LogoMark />
       <span className="flex flex-col">
         <span className="font-display text-[20px] leading-none text-ink">Crogambline</span>
-        <span className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">Time to cash</span>
+        <span className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">{tagline}</span>
       </span>
     </Link>
   )
