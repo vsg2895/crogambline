@@ -129,16 +129,6 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
     notFound()
   }
 
-  /**
-   * The admin's wording for this offer on this site — already resolved for
-   * the casino and token-substituted by the API.
-   *
-   * It carries ONLY the keys somebody actually overrode, so every read below
-   * keeps this site's own words as the fallback and an untouched install
-   * renders exactly as it did before this existed.
-   */
-  const copy = offer.page_copy
-
   const banner = resolveImageUrl(offer.banner_image ?? offer.image_path)
   // EVERY bonus type carries a Claim. It used to be the Special Offers type
   // alone, which meant a Free Spins or Cashback bonus with a perfectly good
@@ -230,7 +220,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
 
       <main className="mx-auto max-w-[1200px] px-4">
         <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 pt-[22px] text-[13px] text-faint">
-          <Link href="/" className="-my-3 inline-block py-3 hover:text-white">{copy?.breadcrumb_home ?? 'Home'}</Link>/<Link href="/special-offers" className="-my-3 inline-block py-3 hover:text-white">{copy?.breadcrumb_offers ?? 'Special Offers'}</Link>/<b className="font-medium text-muted">{offer.title}</b>
+          <Link href="/" className="-my-3 inline-block py-3 hover:text-white">Home</Link>/<Link href="/special-offers" className="-my-3 inline-block py-3 hover:text-white">Special Offers</Link>/<b className="font-medium text-muted">{offer.title}</b>
         </nav>
 
         {/* The banner, laid out as on winpalack: the artwork whole (object-contain)
@@ -274,17 +264,13 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
                 nothing to press. */}
             {offer.terms?.expired ? (
               <p className="rounded-xl border border-line-soft bg-ground-2 px-4 py-3 text-sm text-muted">
-                {copy?.expired_note ?? (
-                  <>
-                    This offer ended
-                    {offer.terms.expires_at ? (
-                      <> on <time dateTime={offer.terms.expires_at}>{offer.terms.expires_at}</time></>
-                    ) : null}
-                    . It is no longer available to claim.
-                  </>
-                )}{' '}
+                This offer ended
+                {offer.terms.expires_at ? (
+                  <> on <time dateTime={offer.terms.expires_at}>{offer.terms.expires_at}</time></>
+                ) : null}
+                . It is no longer available to claim.{' '}
                 <Link href="/special-offers" className="text-brand-soft underline underline-offset-4 hover:text-white">
-                  {copy?.expired_link ?? 'See current offers'}
+                  See current offers
                 </Link>
               </p>
             ) : (
@@ -294,13 +280,13 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               // take it.
               showClaim && (
                 <a href={offer.affiliate_url!} target="_blank" rel="nofollow sponsored noopener" className="btn-primary flex min-h-12 w-full sm:w-auto items-center justify-center px-[22px] text-[15px] font-semibold">
-                  {copy?.claim_cta ?? COPY.specialOffers.claim}
+                  {COPY.specialOffers.claim}
                 </a>
               )
             )}
             {offer.casino && (
               <Link href={`/casinos/${offer.casino.slug}`} className="btn-ghost flex min-h-12 w-full sm:w-auto items-center justify-center px-[22px] text-[15px] font-semibold">
-                {copy?.review_link ?? 'Read the full review'} →
+                Read the full review →
               </Link>
             )}
           </div>
@@ -321,7 +307,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               {offer.rating.toFixed(1)}
               {offer.casino && (
                 <>
-                  {` · ${copy?.hero_offer_by ?? 'Offer by'} `}
+                  {' · Offer by '}
                   <Link href={`/casinos/${offer.casino.slug}`} className="font-semibold text-brand-soft hover:text-white">{offer.casino.name}</Link>
                 </>
               )}
@@ -340,37 +326,23 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
 
             {offer.description && (
               <>
-                <h2 className="font-display mb-4 text-[30px] leading-tight text-ink">{copy?.about_heading ?? 'About this offer'}</h2>
+                <h2 className="font-display mb-4 text-[30px] leading-tight text-ink">About this offer</h2>
                 <div className="prose max-w-[68ch] prose-p:text-[17px] prose-p:leading-[1.8] prose-p:text-muted prose-headings:text-ink prose-strong:text-ink prose-a:text-brand-soft prose-li:text-muted" dangerouslySetInnerHTML={{ __html: offer.description }} />
               </>
             )}
 
             {showClaim && (
               <>
-                <h2 className="font-display mb-4 mt-[30px] text-[30px] leading-tight text-ink">{copy?.claim_heading ?? 'How to claim'}</h2>
+                <h2 className="font-display mb-4 mt-[30px] text-[30px] leading-tight text-ink">How to claim</h2>
                 <ol>
-                  {/* The title renders only when somebody sets one, so the list
-                      looks exactly as it always did until an editor uses it. */}
                   {[
-                    {
-                      title: copy?.step_one_title,
-                      body: copy?.step_one_body ?? `Open ${offer.casino?.name ?? 'the casino'} with the button on this page.`,
-                    },
-                    {
-                      title: copy?.step_two_title,
-                      body: copy?.step_two_body ?? 'Finish registration and verify your account.',
-                    },
-                    {
-                      title: copy?.step_three_title,
-                      body: copy?.step_three_body ?? 'Check the wagering and the cashout cap, then claim the offer as the casino describes it.',
-                    },
+                    `Open ${offer.casino?.name ?? 'the casino'} with the button on this page.`,
+                    'Finish registration and verify your account.',
+                    'Check the wagering and the cashout cap, then claim the offer as the casino describes it.',
                   ].map((step, i) => (
-                    <li key={i} className="cg-spine grid grid-cols-[28px_minmax(0,1fr)] gap-3.5 pb-5 text-muted">
+                    <li key={step} className="cg-spine grid grid-cols-[28px_minmax(0,1fr)] gap-3.5 pb-5 text-muted">
                       <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-brand-dark font-mono text-xs text-white">{i + 1}</span>
-                      <span className="pt-0.5">
-                        {step.title && <b className="mb-1 block text-ink">{step.title}</b>}
-                        {step.body}
-                      </span>
+                      <span className="pt-0.5">{step}</span>
                     </li>
                   ))}
                 </ol>
@@ -380,14 +352,14 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
 
           <aside aria-labelledby="bonus-terms" className="min-w-0 rounded-[20px] border border-line-soft bg-paper lg:sticky lg:top-24 lg:flex-[1_1_300px]">
             <div className="p-[22px]">
-              <p className="kicker">{copy?.terms_heading ?? 'Before you claim'}</p>
+              <p className="kicker">Before you claim</p>
               <h2 id="bonus-terms" className="font-display mt-2 text-[22px] text-ink">
                 {offer.casino ? `Offer by ${offer.casino.name}` : 'The terms'}
               </h2>
             </div>
             <div className="cg-cut" aria-hidden />
             <div className="p-[22px]">
-              {offer.terms && <BonusTerms terms={offer.terms} copy={copy} />}
+              {offer.terms && <BonusTerms terms={offer.terms} />}
               <dl>
                 <div className="flex justify-between gap-3 py-2.5 text-[15px]">
                   <dt className="text-faint">Rating</dt>
@@ -402,8 +374,8 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
         {moreOffers.length > 0 && offer.bonus_category_slug && (
           <section className="mt-14" aria-labelledby="more-offers">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="more-offers" className="font-display text-[30px] leading-tight text-ink">{copy?.more_heading ?? `More ${offer.bonus_category_name ?? 'offers'}`}</h2>
-              <Link href={`/bonuses/${offer.bonus_category_slug}`} className="inline-flex min-h-11 items-center font-semibold text-brand-soft hover:text-white">{copy?.more_show_all ?? 'View all →'}</Link>
+              <h2 id="more-offers" className="font-display text-[30px] leading-tight text-ink">More {offer.bonus_category_name ?? 'offers'}</h2>
+              <Link href={`/bonuses/${offer.bonus_category_slug}`} className="inline-flex min-h-11 items-center font-semibold text-brand-soft hover:text-white">View all →</Link>
             </div>
             <ul role="list" className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
               {moreOffers.map((o) => <OfferCell key={o.id} offer={o} />)}
@@ -414,7 +386,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
         {/* The 18+ line CLOSES the page (moved here 2026-12-16). It used to sit
             in the side sheet under the Claim button; the owner asked for it at the
             foot of the page. Same words — only the position moved. */}
-        <p className="mt-12 text-xs text-faint">{copy?.footer_note ?? '18+ · Gamble responsibly.'}</p>
+        <p className="mt-12 text-xs text-faint">18+ · Gamble responsibly.</p>
       </main>
     </>
   )
