@@ -48,7 +48,7 @@ export default function Logo({ className = '', tagline = DEFAULT_TAGLINE }: { cl
       <LogoMark />
       <span className="flex flex-col">
         <span className="font-display text-[20px] leading-none text-ink">Crogambline</span>
-        <span className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">{tagline}</span>
+        <span aria-hidden className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">{tagline}</span>
       </span>
     </Link>
   )

@@ -58,7 +58,9 @@ export default function BonusRows({ sections }: { sections: BonusSection[] }) {
               <Link href={`/bonuses/${section.slug}`} className="hover:text-white">{section.name}</Link>
             </h3>
             <p className="mt-1.5 text-[13px] text-faint">
-              {section.description || `${section.offers_count} ${section.offers_count === 1 ? 'offer' : 'offers'} listed`}
+              {section.description || (section.offers.length < section.offers_count
+                ? `Showing ${section.offers.length} of ${section.offers_count} offers`
+                : `${section.offers_count} ${section.offers_count === 1 ? 'offer' : 'offers'} listed`)}
             </p>
             <Link
               href={`/bonuses/${section.slug}`}
