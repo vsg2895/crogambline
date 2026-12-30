@@ -298,6 +298,13 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
                 </a>
               )
             )}
+            {/* An offer with NO affiliate link renders nothing above by default —
+                the page simply has no button. The note appears only once an editor
+                writes one, so wiring this field cannot put a sentence on a page
+                that never had it. */}
+            {!offer.terms?.expired && !offer.affiliate_url && copy?.no_link_note && (
+              <p className="rounded-xl border border-line-soft bg-ground-2 px-4 py-3 text-sm text-muted">{copy.no_link_note}</p>
+            )}
             {offer.casino && (
               <Link href={`/casinos/${offer.casino.slug}`} className="btn-ghost flex min-h-12 w-full sm:w-auto items-center justify-center px-[22px] text-[15px] font-semibold">
                 {copy?.review_link ?? 'Read the full review'} →
@@ -382,7 +389,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
             <div className="p-[22px]">
               <p className="kicker">{copy?.terms_heading ?? 'Before you claim'}</p>
               <h2 id="bonus-terms" className="font-display mt-2 text-[22px] text-ink">
-                {offer.casino ? `Offer by ${offer.casino.name}` : 'The terms'}
+                {offer.casino ? `${copy?.terms_offer_by ?? 'Offer by'} ${offer.casino.name}` : 'The terms'}
               </h2>
             </div>
             <div className="cg-cut" aria-hidden />
@@ -406,7 +413,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               <Link href={`/bonuses/${offer.bonus_category_slug}`} className="inline-flex min-h-11 items-center font-semibold text-brand-soft hover:text-white">{copy?.more_show_all ?? 'View all →'}</Link>
             </div>
             <ul role="list" className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-              {moreOffers.map((o) => <OfferCell key={o.id} offer={o} />)}
+              {moreOffers.map((o) => <OfferCell key={o.id} offer={o} cta={copy?.more_card_cta} />)}
             </ul>
           </section>
         )}

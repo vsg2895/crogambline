@@ -12,7 +12,12 @@ import type { SpecialOffer } from '@shared/types/specialOffer'
  * Special Offers type, and only when the offer has an affiliate link (the
  * link-less case falls back to Details, which reaches the same offer page).
  */
-export function OfferCell({ offer }: { offer: SpecialOffer }) {
+/**
+ * `cta` renames the call to action for ONE caller — the offer page's "More
+ * offers" list, which passes the admin's `more_card_cta`. Everywhere else the
+ * word is the site's own, because that key belongs to that section.
+ */
+export function OfferCell({ offer, cta }: { offer: SpecialOffer; cta?: string }) {
   // EVERY bonus type carries a Claim. It used to be the Special Offers type
   // alone, which meant a Free Spins or Cashback bonus with a perfectly good
   // link rendered no way to take it. Where the button GOES is decided below:
@@ -30,7 +35,7 @@ export function OfferCell({ offer }: { offer: SpecialOffer }) {
         <Link href={`/special-offers/${offer.slug}`} aria-label={`Details: ${offer.title}`} className="inline-flex min-h-11 items-center text-brand-soft hover:text-white">Details →</Link>
         {claimable && (
           <a href={offer.affiliate_url!} target="_blank" rel="nofollow sponsored noopener" data-offer-id={offer.id} className="inline-flex min-h-11 items-center text-accent hover:text-white">
-            Claim ↗
+            {cta ?? 'Claim ↗'}
           </a>
         )}
       </span>
